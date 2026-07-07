@@ -1,0 +1,274 @@
+/* ─── File Explorer ──────────────────────────────────────────── */
+.file-explorer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.file-explorer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-name {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.toolbar-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ─── File Tree ─────────────────────────────────────────────── */
+.file-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-1) 0;
+}
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  height: 24px;
+}
+
+.tree-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tree-item.active {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+.tree-item.drag-over {
+  background: rgba(88, 166, 255, 0.2);
+  border: 1px dashed var(--accent-primary);
+}
+
+.tree-chevron {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  width: 14px;
+}
+
+.tree-icon {
+  flex-shrink: 0;
+}
+
+.tree-icon.folder,
+.tree-icon.folder-open {
+  color: var(--accent-secondary);
+}
+
+.tree-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.tree-children {
+  /* No extra styles needed, indentation handled by paddingLeft */
+}
+
+/* ─── Empty State ───────────────────────────────────────────── */
+.file-explorer-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--space-8);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  animation: fadeIn 0.3s ease;
+}
+
+.empty-icon {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.empty-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.empty-desc {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+.open-folder-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  background: var(--gradient-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-glow);
+  margin-top: var(--space-2);
+}
+
+.open-folder-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px var(--accent-primary-glow);
+}
+
+.open-folder-btn:active {
+  transform: translateY(0);
+}
+
+/* ─── Context Menu ──────────────────────────────────────────── */
+.context-menu {
+  position: fixed;
+  z-index: 1000;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 160px;
+  padding: var(--space-1);
+  animation: fadeIn 0.1s ease;
+}
+
+.context-menu-item {
+  display: block;
+  width: 100%;
+  padding: var(--space-1) var(--space-3);
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.context-menu-item:hover {
+  background: var(--bg-hover);
+}
+
+.context-menu-item.danger {
+  color: var(--color-error);
+}
+
+.context-menu-item.danger:hover {
+  background: rgba(255, 71, 87, 0.12);
+}
+
+.context-menu-separator {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: var(--space-1) var(--space-2);
+}
+
+/* ─── Inline Input ──────────────────────────────────────────── */
+.inline-input-row {
+  display: flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  height: 24px;
+}
+
+.inline-input {
+  flex: 1;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-primary);
+  border-radius: 2px;
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-family: inherit;
+  padding: 1px var(--space-1);
+  outline: none;
+  height: 20px;
+  box-shadow: 0 0 0 1px var(--accent-primary-glow);
+}
+
+.tree-rename-input {
+  min-width: 0;
+  width: 100%;
+}
+
+.workspace-root {
+  display: flex;
+  flex-direction: column;
+}
+
+.root-item {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  background: var(--bg-dark);
+}
+
+.root-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-normal);
+}
+
+.root-actions {
+  display: none;
+  margin-left: auto;
+  gap: 4px;
+}
+
+.root-item:hover .root-actions {
+  display: flex;
+}
+
+.close-ws-icon {
+  transform: rotate(45deg);
+}
+

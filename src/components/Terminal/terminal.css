@@ -1,0 +1,324 @@
+/* ─── Terminal Panel ─────────────────────────────────────────── */
+.terminal-panel {
+  display: flex;
+  flex-direction: column;
+  background: #0a0a12;
+  border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.terminal-tabs-bar {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  height: 32px;
+}
+
+.terminal-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.terminal-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  height: 100%;
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  border-right: 1px solid var(--border-subtle);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.terminal-tab:hover {
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+}
+
+.terminal-tab.active {
+  color: var(--text-primary);
+  background: #0a0a12;
+}
+
+.terminal-tab-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  opacity: 0;
+  transition: all var(--transition-fast);
+  margin-left: auto;
+}
+
+.terminal-tab:hover .terminal-tab-close {
+  opacity: 1;
+}
+
+.terminal-tab-close:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.terminal-rename-input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-active);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  outline: none;
+  width: 100px;
+}
+
+.terminal-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  margin: 0 var(--space-1);
+  transition: all var(--transition-fast);
+}
+
+.terminal-add-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ─── Terminal Split & Group Layout ────────────────────────────────────────── */
+.terminal-group-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.terminal-split-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+}
+
+.terminal-split-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.terminal-split-title {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.terminal-split-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  display: flex;
+}
+
+.terminal-split-close:hover {
+  background: rgba(224, 108, 117, 0.2);
+  color: var(--text-primary);
+}
+
+.terminal-split-divider {
+  width: 1px;
+  background: var(--border-subtle);
+  cursor: col-resize;
+}
+
+.terminal-view-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ─── Terminal Actions & Profile Menu ────────────────────────────────────────── */
+.terminal-panel-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.terminal-panel-action-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.terminal-panel-actions {
+  display: flex;
+  align-items: center;
+  padding-right: var(--space-2);
+}
+
+.terminal-panel-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.terminal-panel-close:hover {
+  background: rgba(224, 108, 117, 0.2); /* Soft red hover */
+  color: var(--text-primary);
+}
+
+.terminal-add-container {
+  display: flex;
+  align-items: center;
+}
+
+.dropdown-btn {
+  padding: 0 4px;
+  border-left: 1px solid var(--border-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1);
+  min-width: 150px;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.profile-item {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.profile-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ─── Terminal Search Bar ────────────────────────────────────────── */
+.terminal-search-bar {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  gap: 4px;
+  animation: fadeIn 0.2s ease, slideDown 0.2s ease;
+}
+
+.terminal-search-bar input {
+  background: var(--bg-overlay);
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  font-family: var(--font-sans);
+  width: 150px;
+  outline: none;
+  transition: border var(--transition-fast);
+}
+
+.terminal-search-bar input:focus {
+  border-color: var(--accent-primary);
+}
+
+.terminal-search-bar button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.terminal-search-bar button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.terminal-body {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.terminal-instance {
+  width: 100%;
+  height: 100%;
+}
+
+.xterm-container {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-2);
+}

@@ -1,0 +1,5 @@
+.titlebar .logo-icon {
+  color: var(--accent-primary);
+  filter: drop-shadow(0 0 6px var(--accent-primary-glow));
+  animation: glowPulse 3s ease-in-out infinite;
+}

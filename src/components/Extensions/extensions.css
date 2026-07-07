@@ -1,0 +1,138 @@
+/* ─── Extensions Panel ───────────────────────────────────────── */
+.extensions-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.extensions-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.extensions-search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-family: inherit;
+}
+
+.extensions-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.extensions-section {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.extensions-section-title {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.extensions-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.extension-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.extension-card:hover {
+  background: var(--bg-hover);
+}
+
+.extension-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.extension-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.extension-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.extension-name {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.extension-rating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--font-xs);
+  color: var(--color-warning);
+}
+
+.extension-desc {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+.extension-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.extension-installs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.extension-install-btn {
+  padding: 2px var(--space-2);
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all var(--transition-fast);
+}
+
+.extension-install-btn:hover {
+  background: var(--accent-primary-hover);
+}

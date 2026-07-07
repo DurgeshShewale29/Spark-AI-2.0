@@ -1,0 +1,111 @@
+/* ─── Quick Open ─────────────────────────────────────────────── */
+.quick-open-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  padding-top: 80px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.1s ease;
+}
+
+.quick-open {
+  width: 560px;
+  max-height: 420px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideDown 0.15s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.quick-open-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quick-open-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.quick-open-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: var(--font-base);
+  font-family: inherit;
+}
+
+.quick-open-input::placeholder {
+  color: var(--text-muted);
+}
+
+.quick-open-results {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-1);
+}
+
+.quick-open-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.quick-open-item:hover,
+.quick-open-item.selected {
+  background: var(--bg-hover);
+}
+
+.quick-open-item.selected {
+  background: var(--bg-active);
+}
+
+.quick-open-name {
+  font-size: var(--font-sm);
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.quick-open-path {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  margin-left: auto;
+  min-width: 0;
+  text-align: right;
+}
+
+.quick-open-loading,
+.quick-open-empty {
+  padding: var(--space-6);
+  text-align: center;
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}

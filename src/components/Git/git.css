@@ -1,0 +1,142 @@
+/* ─── Git Panel ──────────────────────────────────────────────── */
+.git-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.git-panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 200px;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.git-panel-empty svg {
+  opacity: 0.4;
+}
+
+.git-hint {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.git-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.git-branch-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent-secondary);
+  font-size: var(--font-sm);
+  font-weight: 500;
+}
+
+.git-branch-name {
+  color: var(--text-primary);
+}
+
+.git-refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.git-refresh-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.git-spinner {
+  animation: spin 1s linear infinite;
+}
+
+.git-clean {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  color: var(--color-success);
+  font-size: var(--font-sm);
+}
+
+.git-changes {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.git-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.git-change-count {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: var(--font-xs);
+}
+
+.git-file-list {
+  padding: 0 0 var(--space-2);
+}
+
+.git-file-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 3px var(--space-3) 3px var(--space-4);
+  cursor: pointer;
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  transition: background var(--transition-fast);
+}
+
+.git-file-item:hover {
+  background: var(--bg-hover);
+}
+
+.git-file-item svg {
+  flex-shrink: 0;
+}
+
+.git-file-path {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+}
+
+.git-status-badge {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
